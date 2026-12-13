@@ -199,7 +199,7 @@ pub mod tests {
                 ..accepted()
             },
             uploaded_at: "2026-11-09T04:12:33Z".to_owned(),
-            api: "https://stage-info-api.xmsl.dev".to_owned(),
+            api: "https://api.example.invalid".to_owned(),
             targets: vec!["1.1.1.1".to_owned(), "cloudflare.com".to_owned()],
         }
     }
@@ -394,7 +394,7 @@ pub mod tests {
         let path = dir.path().join("traces.jsonl");
         fs::write(
             &path,
-            r#"{"id":"1-a","pin":false,"url":"https://xmsl.dev/xmtr/1-a","uploadedAt":"2026-11-09T04:12:33Z","api":"https://stage-info-api.xmsl.dev","targets":["1.1.1.1"]}"#,
+            r#"{"id":"1-a","pin":false,"url":"https://xmsl.dev/xmtr/1-a","uploadedAt":"2026-11-09T04:12:33Z","api":"https://api.example.invalid","targets":["1.1.1.1"]}"#,
         )
         .unwrap();
         let records = read(&path).unwrap().records;

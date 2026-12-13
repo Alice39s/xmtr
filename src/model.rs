@@ -347,14 +347,14 @@ mod tests {
             "url": "https://xmsl.dev/xmtr/103115083070058496-nBjPEnny",
             "adminKey": "1b4e28ba-2fa1-4d2b-883f-0016d3cca427",
             "adminUrl": "https://xmsl.dev/ipmap?plat=xmtr&trace-id=103115083070058496-nBjPEnny&admin-key=1b4e28ba-2fa1-4d2b-883f-0016d3cca427",
-            "adminApiUrl": "https://stage-info-api.xmsl.dev/api/v1/traces/103115083070058496-nBjPEnny?admin-key=1b4e28ba-2fa1-4d2b-883f-0016d3cca427",
+            "adminApiUrl": "https://api.example.invalid/api/v1/traces/103115083070058496-nBjPEnny?admin-key=1b4e28ba-2fa1-4d2b-883f-0016d3cca427",
         }))
         .unwrap();
         assert_eq!(
             accepted.admin_key.as_deref(),
             Some("1b4e28ba-2fa1-4d2b-883f-0016d3cca427")
         );
-        let url = "https://stage-info-api.xmsl.dev/api/v1/traces/103115083070058496-nBjPEnny?admin-key=1b4e28ba-2fa1-4d2b-883f-0016d3cca427";
+        let url = "https://api.example.invalid/api/v1/traces/103115083070058496-nBjPEnny?admin-key=1b4e28ba-2fa1-4d2b-883f-0016d3cca427";
         assert_eq!(
             accepted.delete_command(),
             Some(if cfg!(windows) {

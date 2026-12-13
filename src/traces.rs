@@ -336,14 +336,14 @@ pub mod tests {
                 "https://xmsl.dev/ipmap?plat=xmtr&trace-id={ID}&admin-key={KEY}"
             )),
             admin_api_url: Some(format!(
-                "https://stage-info-api.xmsl.dev/api/v1/traces/{ID}?admin-key={KEY}"
+                "https://api.example.invalid/api/v1/traces/{ID}?admin-key={KEY}"
             )),
         }
     }
 
     /// The delete line of [`accepted`], quoted for the shells of this system.
     fn delete_line() -> String {
-        let url = format!("https://stage-info-api.xmsl.dev/api/v1/traces/{ID}?admin-key={KEY}");
+        let url = format!("https://api.example.invalid/api/v1/traces/{ID}?admin-key={KEY}");
         format!("delete   {}", Shell::NATIVE.delete_command(&url).unwrap())
     }
 

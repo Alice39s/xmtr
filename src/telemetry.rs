@@ -604,7 +604,9 @@ mod tests {
 
     #[test]
     fn reports_go_through_the_dn42_gateway_when_the_run_uses_dn42() {
-        let dsn: Dsn = "https://public@api-user.xmsl.dev/5".parse().unwrap();
+        let dsn: Dsn = "https://public@telemetry.example.invalid/5"
+            .parse()
+            .unwrap();
         let endpoint = |args: &[&str]| {
             through_gateway(dsn.clone(), &cli(args))
                 .envelope_api_url()
@@ -612,7 +614,7 @@ mod tests {
         };
         assert_eq!(
             endpoint(&["1.1.1.1"]),
-            "https://api-user.xmsl.dev/api/5/envelope/"
+            "https://telemetry.example.invalid/api/5/envelope/"
         );
         assert_eq!(
             endpoint(&["--mode", "dn42", "172.20.0.53"]),
@@ -628,9 +630,9 @@ mod tests {
         );
         assert_eq!(
             endpoint(&["--api", "ftp://gw.example.dn42", "172.20.0.53"]),
-            "https://api-user.xmsl.dev/api/5/envelope/"
+            "https://telemetry.example.invalid/api/5/envelope/"
         );
-        let prefixed: Dsn = "https://public:secret@api-user.xmsl.dev/glitchtip/5"
+        let prefixed: Dsn = "https://public:secret@telemetry.example.invalid/ingest/5"
             .parse()
             .unwrap();
         let relayed = through_gateway(prefixed, &cli(&["--mode", "dn42", "172.20.0.53"]));
@@ -714,9 +716,12 @@ mod tests {
         );
         let listed = ["https://gw.corp.example".to_owned(), DEFAULT_API.to_owned()];
         let redactor = Redactor::new(run_names(&delete, &listed), None);
+        let default_host = DEFAULT_API.trim_start_matches("https://");
         assert_eq!(
-            redactor.text("gateway https://gw.corp.example, not stage-info-api.xmsl.dev"),
-            "gateway https://[host], not stage-info-api.xmsl.dev"
+            redactor.text(&format!(
+                "gateway https://gw.corp.example, not {default_host}"
+            )),
+            format!("gateway https://[host], not {default_host}")
         );
     }
 
@@ -794,9 +799,10 @@ mod tests {
         );
         assert_eq!(text, "[host] via [host], upload to https://[host]/api");
         let preset = cli(&["--dns", "google", "1.1.1.1"]);
+        let default_host = DEFAULT_API.trim_start_matches("https://");
         assert_eq!(
-            Redactor::for_run(&preset).text("uploading to stage-info-api.xmsl.dev via google"),
-            "uploading to stage-info-api.xmsl.dev via google"
+            Redactor::for_run(&preset).text(&format!("uploading to {default_host} via google")),
+            format!("uploading to {default_host} via google")
         );
     }
 

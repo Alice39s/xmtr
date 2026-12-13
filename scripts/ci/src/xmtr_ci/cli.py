@@ -285,8 +285,16 @@ def publish_glitchtip(
     tag: Tag,
     commit: Annotated[str, typer.Option(envvar="GITHUB_SHA", help="Commit of the release.")],
     token: Annotated[str, typer.Option(envvar="GLITCHTIP_AUTH_TOKEN", show_default=False)],
+    api: Annotated[
+        str,
+        typer.Option(
+            envvar="GLITCHTIP_API_URL",
+            show_default=False,
+            help="GlitchTip API base URL.",
+        ),
+    ],
 ) -> None:
-    glitchtip.release(tag.removeprefix("v"), commit, token)
+    glitchtip.release(tag.removeprefix("v"), commit, token, api)
 
 
 @publish_app.command("crates", help="Publish xmtr-release and xmtr to crates.io.")

@@ -389,7 +389,7 @@ mod tests {
             admin_key: admin_key.map(str::to_owned),
             admin_url: None,
             admin_api_url: Some(format!(
-                "https://stage-info-api.xmsl.dev/api/v1/traces/{ID}?admin-key=k"
+                "https://api.example.invalid/api/v1/traces/{ID}?admin-key=k"
             )),
         };
         for (api, gateway) in [
