@@ -416,6 +416,10 @@ With `--mode dn42`, or with `--api` under `.dn42`, reports go through the DN42 g
 
 `DO_NOT_TRACK=1` turns off every report and question ([Console Do Not Track](https://consoledonottrack.com)).
 
+## Privacy
+
+Upload handling, retention, deletion, processors, and user controls for `xmtr` and IPMap are documented in [PRIVACY.md](PRIVACY.md) and on [xmsl.dev](https://xmsl.dev/kb?page=xmtr-ipmap-privacy-policy).
+
 ## Build from source
 
 ```sh

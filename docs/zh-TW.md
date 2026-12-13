@@ -404,6 +404,10 @@ XMTR_API=https://xmtr.ip-api.dn42 sudo -E xmtr 172.20.0.53
 
 `DO_NOT_TRACK=1` 關閉所有報告和詢問（[Console Do Not Track](https://consoledonottrack.com)）。
 
+## 隱私
+
+`xmtr` 與 IPMap 的上傳處理、保留期限、刪除方式、基礎設施處理方與使用者控制選項見 [PRIVACY.md](../PRIVACY.md) 及 [xmsl.dev](https://xmsl.dev/kb?page=xmtr-ipmap-privacy-policy)（英文版）。
+
 ## 從原始碼構建
 
 ```sh
